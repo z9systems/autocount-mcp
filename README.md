@@ -33,7 +33,7 @@ Lists return up to 100 records per page (AutoCount's page size); the tools say w
 
 1. An AutoCount Cloud Accounting account book. The API is included in every plan, including the free mode.
 2. An API key: in Cloud Accounting open **Settings > API Keys > Create API Key** and copy the **Key ID** and **API Key**.
-   - **Give the key read permissions only.** New keys get "All Permissions"; edit the key and keep only the Get/listing methods. This server never writes, but a read-only key makes sure of it.
+   - **Give the key read permissions only.** New keys get "All Permissions". Edit the key, untick **All Permissions** and the **Name** box at the top of the list, then tick every permission whose name contains `.Get` (for example `Debtor.GetRecords`, `Invoice.GetKnockOffDetails`, `Product.GetBalanceQuantity`) plus `KnockOffEntry.OutstandingTransactions`. Leave every `CreateRecord`, `UpdateRecord`, `DeleteRecord`, `Void` and `UpdateStatus` unticked. This server never writes, but a read-only key makes sure of it: with such a key AutoCount answers 403 to any write (checked on 27 November 2026).
 3. Your **account book ID**: the number after the domain in the address bar, e.g. `accounting.autocountcloud.com/`**`12345`**`/...`
 4. Node.js 18.17 or newer.
 
