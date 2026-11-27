@@ -1,0 +1,33 @@
+# Smithery configuration: https://smithery.ai/docs/config#smitheryyaml
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    required:
+      - accountBookId
+      - keyId
+      - apiKey
+    properties:
+      accountBookId:
+        type: string
+        description: Account book ID (the number after the domain in the Cloud Accounting address bar)
+      keyId:
+        type: string
+        description: Key ID from Settings > API Keys
+      apiKey:
+        type: string
+        description: API Key from Settings > API Keys (use a key with read permissions only)
+  commandFunction: |-
+    (config) => ({
+      command: 'node',
+      args: ['src/index.js'],
+      env: {
+        AUTOCOUNT_ACCOUNT_BOOK_ID: config.accountBookId,
+        AUTOCOUNT_KEY_ID: config.keyId,
+        AUTOCOUNT_API_KEY: config.apiKey
+      }
+    })
+  exampleConfig:
+    accountBookId: "12345"
+    keyId: 00000000-0000-0000-0000-000000000000
+    apiKey: example-api-key

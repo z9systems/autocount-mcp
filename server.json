@@ -1,0 +1,25 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.z9systems/autocount-mcp",
+  "title": "AutoCount Cloud Accounting (read-only)",
+  "description": "Read-only AutoCount Cloud Accounting data: customers, stock, invoices, payments, open items.",
+  "repository": {
+    "url": "https://github.com/z9systems/autocount-mcp",
+    "source": "github"
+  },
+  "websiteUrl": "https://z9systems.com",
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "autocount-mcp",
+      "version": "0.1.0",
+      "transport": { "type": "stdio" },
+      "environmentVariables": [
+        { "name": "AUTOCOUNT_ACCOUNT_BOOK_ID", "description": "Account book ID (number after the domain in the address bar)", "isRequired": true },
+        { "name": "AUTOCOUNT_KEY_ID", "description": "Key ID from Settings > API Keys", "isRequired": true, "isSecret": true },
+        { "name": "AUTOCOUNT_API_KEY", "description": "API Key from Settings > API Keys", "isRequired": true, "isSecret": true }
+      ]
+    }
+  ]
+}
